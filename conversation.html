@@ -1,0 +1,14 @@
+<div class="chat-card max-w-4xl mx-auto rounded-lg flex flex-col h-[80vh]">
+    <div class="flex justify-between items-center p-4 border-b border-gray-700">
+        <h1 id="conversation-with-name" class="text-2xl font-bold"></h1>
+        <button onclick="showView('inbox')" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-3 rounded-lg text-sm">Back to Inbox</button>
+    </div>
+    <div id="pm-messages" class="flex-1 p-4 space-y-4 overflow-y-auto pm-message-container">
+        </div>
+    <div class="p-4 border-t border-gray-700">
+        <div class="flex items-center space-x-3">
+            <input type="text" id="pm-input" class="w-full bg-gray-800 border border-gray-600 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="আপনার রিপ্লাই লিখুন...">
+            <button id="pm-reply-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-3 rounded-lg"><i data-lucide="send"></i></button>
+        </div>
+    </div>
+</div>

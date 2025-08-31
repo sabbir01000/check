@@ -1,0 +1,194 @@
+<!-- Game container -->
+<div class="list-card max-w-md mx-auto p-4 sm:p-6 rounded-lg text-center flex flex-col items-center">
+    
+    <!-- Header with Title and Back button -->
+    <div class="w-full flex justify-between items-center mb-4">
+        <h1 class="text-2xl font-bold text-green-400">Snake Game</h1>
+        <!-- *** MODIFIED: Removed onclick and added an ID *** -->
+        <button id="backToHomeBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg text-sm">হোমে ফিরে যান</button>
+    </div>
+
+    <!-- Score Display -->
+    <div class="text-xl font-bold mb-4 text-gray-300">Score: <span id="score">0</span></div>
+
+    <!-- Game Canvas and Game Over Screen -->
+    <div class="relative">
+        <canvas id="gameCanvas" class="bg-gray-900 border-2 border-green-500 rounded-lg"></canvas>
+        <div id="gameOverScreen" class="hidden absolute inset-0 bg-black bg-opacity-70 flex-col justify-center items-center rounded-lg">
+            <h2 class="text-4xl font-bold text-red-500">Game Over</h2>
+            <p class="text-lg mt-2 text-white">Your Score: <span id="finalScore">0</span></p>
+            <button id="restartButton" class="mt-6 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg">Restart</button>
+        </div>
+    </div>
+
+    <!-- On-screen controls for mobile -->
+    <div class="mt-6 grid grid-cols-3 gap-3 w-48">
+        <div></div>
+        <button id="upBtn" class="bg-gray-700 p-4 rounded-lg text-white transform active:scale-90 transition"><i data-lucide="arrow-up"></i></button>
+        <div></div>
+        <button id="leftBtn" class="bg-gray-700 p-4 rounded-lg text-white transform active:scale-90 transition"><i data-lucide="arrow-left"></i></button>
+        <button id="downBtn" class="bg-gray-700 p-4 rounded-lg text-white transform active:scale-90 transition"><i data-lucide="arrow-down"></i></button>
+        <button id="rightBtn" class="bg-gray-700 p-4 rounded-lg text-white transform active:scale-90 transition"><i data-lucide="arrow-right"></i></button>
+    </div>
+</div>
+
+<script>
+    // Self-invoking function to avoid polluting the global scope
+    (function() {
+        // Make sure lucide icons are created for the new buttons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        // --- Game Setup ---
+        const canvas = document.getElementById('gameCanvas');
+        if (!canvas) return; // Exit if canvas not found
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('score');
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        const finalScoreEl = document.getElementById('finalScore');
+        
+        // Buttons
+        const restartButton = document.getElementById('restartButton');
+        const backToHomeBtn = document.getElementById('backToHomeBtn');
+        const upBtn = document.getElementById('upBtn');
+        const downBtn = document.getElementById('downBtn');
+        const leftBtn = document.getElementById('leftBtn');
+        const rightBtn = document.getElementById('rightBtn');
+
+        const gridSize = 20;
+        canvas.width = 400;
+        canvas.height = 400;
+        
+        let snake = [{ x: 10, y: 10 }];
+        let food = {};
+        let score = 0;
+        let direction = 'right';
+        let changingDirection = false;
+        let gameLoop;
+        let isGameOver = false;
+
+        // --- Game Logic ---
+        function startGame() {
+            isGameOver = false;
+            snake = [{ x: 10, y: 10 }];
+            score = 0;
+            direction = 'right';
+            if(scoreEl) scoreEl.textContent = 0;
+            if(gameOverScreen) {
+                gameOverScreen.classList.add('hidden');
+                gameOverScreen.classList.remove('flex');
+            }
+            
+            generateFood();
+            if (gameLoop) clearInterval(gameLoop);
+            gameLoop = setInterval(updateGame, 100);
+        }
+
+        function updateGame() {
+            if (isGameOver) return;
+            changingDirection = false;
+
+            const head = { x: snake[0].x, y: snake[0].y };
+
+            switch (direction) {
+                case 'up': head.y--; break;
+                case 'down': head.y++; break;
+                case 'left': head.x--; break;
+                case 'right': head.x++; break;
+            }
+
+            if (head.x < 0 || head.x >= canvas.width / gridSize || head.y < 0 || head.y >= canvas.height / gridSize) {
+                return gameOver();
+            }
+
+            for (let i = 1; i < snake.length; i++) {
+                if (head.x === snake[i].x && head.y === snake[i].y) {
+                    return gameOver();
+                }
+            }
+
+            snake.unshift(head);
+
+            if (head.x === food.x && head.y === food.y) {
+                score++;
+                scoreEl.textContent = score;
+                generateFood();
+            } else {
+                snake.pop();
+            }
+            draw();
+        }
+        
+        function draw() {
+            ctx.fillStyle = '#1f2937';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#4ade80';
+            snake.forEach(part => {
+                ctx.fillRect(part.x * gridSize, part.y * gridSize, gridSize - 1, gridSize - 1);
+            });
+            ctx.fillStyle = '#f87171';
+            ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize, gridSize);
+        }
+        
+        function generateFood() {
+            food = {
+                x: Math.floor(Math.random() * (canvas.width / gridSize)),
+                y: Math.floor(Math.random() * (canvas.height / gridSize))
+            };
+            snake.forEach(part => {
+                if (part.x === food.x && part.y === food.y) {
+                    generateFood();
+                }
+            });
+        }
+
+        function gameOver() {
+            isGameOver = true;
+            clearInterval(gameLoop);
+            if(finalScoreEl) finalScoreEl.textContent = score;
+            if(gameOverScreen) {
+                gameOverScreen.classList.remove('hidden');
+                gameOverScreen.classList.add('flex');
+            }
+        }
+
+        // --- Event Listeners for Controls ---
+        function changeDirection(event) {
+            if (changingDirection) return;
+            changingDirection = true;
+            
+            const keyPressed = event.key;
+            const goingUp = direction === 'up';
+            const goingDown = direction === 'down';
+            const goingLeft = direction === 'left';
+            const goingRight = direction === 'right';
+
+            if ((keyPressed === 'ArrowUp' || keyPressed.toLowerCase() === 'w') && !goingDown) direction = 'up';
+            if ((keyPressed === 'ArrowDown' || keyPressed.toLowerCase() === 's') && !goingUp) direction = 'down';
+            if ((keyPressed === 'ArrowLeft' || keyPressed.toLowerCase() === 'a') && !goingRight) direction = 'left';
+            if ((keyPressed === 'ArrowRight' || keyPressed.toLowerCase() === 'd') && !goingLeft) direction = 'right';
+        }
+
+        function cleanupAndGoHome() {
+            clearInterval(gameLoop);
+            document.removeEventListener('keydown', changeDirection);
+            // This global function comes from your main script.js
+            showView('home');
+        }
+        
+        // *** MODIFIED: Attaching events directly using addEventListener ***
+        document.addEventListener('keydown', changeDirection);
+        if(restartButton) restartButton.addEventListener('click', startGame);
+        if(backToHomeBtn) backToHomeBtn.addEventListener('click', cleanupAndGoHome);
+        if(upBtn) upBtn.addEventListener('click', () => { if (direction !== 'down') direction = 'up'; });
+        if(downBtn) downBtn.addEventListener('click', () => { if (direction !== 'up') direction = 'down'; });
+        if(leftBtn) leftBtn.addEventListener('click', () => { if (direction !== 'right') direction = 'left'; });
+        if(rightBtn) rightBtn.addEventListener('click', () => { if (direction !== 'left') direction = 'right'; });
+
+        // Start the game
+        startGame();
+
+    })(); // End of self-invoking function
+</script>
+

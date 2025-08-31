@@ -1,0 +1,12 @@
+<div class="list-card max-w-4xl mx-auto p-6 rounded-lg">
+     <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-teal-400">আর্কাইভ</h1>
+        <div>
+            <button id="archive-approval-btn" class="hidden bg-teal-700 hover:bg-teal-600 text-white font-bold py-2 px-4 rounded-lg mr-2 relative">Approve Posts <span id="pending-archives-indicator-main" class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"></span></button>
+            <button onclick="showView('archive-create')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg mr-2">নতুন পোস্ট করুন</button>
+            <button onclick="showView('home')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">হোমে ফিরে যান</button>
+        </div>
+    </div>
+    <div id="archive-post-list" class="space-y-4">
+        </div>
+</div>

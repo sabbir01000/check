@@ -1,0 +1,56 @@
+<div class="max-w-3xl mx-auto space-y-6">
+    <!-- Shout Box -->
+    <div id="latest-shout-container" class="shout-card p-4 rounded-lg min-h-[120px]"></div>
+    <div class="shout-card p-4 rounded-lg">
+        <textarea id="shout-input" class="w-full bg-gray-800 border border-gray-600 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none" rows="3" placeholder="আপনার মনে কী চলছে? যেমন: [topic=1]Topic Name[/topic]"></textarea>
+        <div id="premium-tools-container" class="mt-3"></div>
+        <div class="flex justify-between items-center mt-3">
+            <button onclick="postShout()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-5 rounded-lg transition">পোস্ট করুন</button>
+            <button onclick="showView('shout-history')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-5 rounded-lg transition">History</button>
+        </div>
+    </div>
+
+    <!-- New Interactions Section -->
+    <div class="shout-card p-4 rounded-lg">
+        <h2 class="text-2xl font-bold mb-4">Interactions</h2>
+        <div id="interactions-container">
+            <!-- Items will be styled by CSS based on parent class -->
+            <div>
+                <h3 class="font-bold mb-2">ইনবক্স</h3>
+                <button onclick="showView('inbox')" class="w-full mt-2 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg text-sm relative">ইনবক্স দেখুন <span id="unread-pm-indicator" class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"></span></button>
+            </div>
+            <div>
+                <h3 class="font-bold mb-2 text-blue-400">নোটিফিকেশন</h3>
+                <button onclick="showView('notifications')" class="w-full mt-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-sm relative">নোটিফিকেশন দেখুন <span id="unread-notification-indicator" class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"></span></button>
+            </div>
+            <div>
+                <h3 class="font-bold mb-2">লাইভ কুইজ</h3>
+                <button onclick="openQuizModal()" class="w-full mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg text-sm">কুইজ খেলুন</button>
+            </div>
+            <div>
+                <h3 class="font-bold mb-2 text-orange-400">টপিক</h3>
+                <button onclick="showView('topics-main')" class="w-full mt-2 bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded-lg text-sm">টপিক দেখুন</button>
+            </div>
+            <div>
+                <h3 class="font-bold mb-2 text-teal-400">আর্কাইভ</h3>
+                <button onclick="showView('archive-main')" class="w-full mt-2 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg text-sm relative">আর্কাইভ দেখুন<span id="pending-archives-indicator-home" class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"></span></button>
+            </div>
+            <div>
+                <h3 class="font-bold mb-2 text-cyan-400">Extra</h3>
+                <button onclick="showView('extra-lists')" class="w-full mt-2 bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded-lg text-sm">View Lists</button>
+            </div>
+            <div>
+                <h3 class="font-bold mb-2 text-yellow-400">মাইনিং</h3>
+                <button onclick="openMiningModal()" class="w-full mt-2 bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 px-4 rounded-lg text-sm">মাইনিং করুন</button>
+            </div>
+            <div>
+                <h3 class="font-bold mb-2 text-green-400">Snake Game</h3>
+                <button onclick="showView('snake-game')" class="w-full mt-2 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg text-sm">গেম খেলুন</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Online Statistics remains separate -->
+    <div id="online-list-footer" class="text-center mt-8 pb-8"></div>
+</div>
+

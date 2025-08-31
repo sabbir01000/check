@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialBD.NeT - Social Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-main: #111827; --text-main: #d1d5db; --text-light: #9ca3af; --card-bg: #1f2937;
+            --card-bg-hover: #374151; --border-color: #374151; --header-bg: rgba(17, 24, 39, 0.8);
+            --input-bg: #374151;
+        }
+        body.light {
+            --bg-main: #f3f4f6; --text-main: #1f2937; --text-light: #4b5563; --card-bg: #ffffff;
+            --card-bg-hover: #f9fafb; --border-color: #d1d5db; --header-bg: rgba(255, 255, 255, 0.8);
+            --input-bg: #e5e7eb;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); transition: background-color 0.3s, color 0.3s; }
+        header { background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); }
+        .shout-card, .chat-card, .list-card { background-color: var(--card-bg); border: 1px solid var(--border-color); transition: background-color 0.3s, border-color 0.3s; }
+        textarea, input, select { background-color: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-main); }
+        .text-gray-300, .text-gray-400, .text-gray-500 { color: var(--text-light); }
+        body.light .text-gray-300, body.light .text-gray-400, body.light .text-gray-500 { color: var(--text-light); }
+        body.light .text-white { color: var(--text-main); }
+        .bg-gray-800 { background-color: var(--card-bg-hover); }
+        #interactions-container.layout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        @media (min-width: 768px) { #interactions-container.layout-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        #interactions-container.layout-grid > div { background-color: var(--card-bg-hover); padding: 1rem; border-radius: 0.5rem; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+        #interactions-container.layout-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        #interactions-container.layout-list > div { background-color: var(--card-bg-hover); padding: 0.75rem 1rem; border-radius: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+        #interactions-container.layout-list > div h3 { margin-bottom: 0; }
+        #interactions-container.layout-list > div button { margin-top: 0; width: auto; flex-shrink: 0; }
+        .admin-name { background: linear-gradient(45deg, #f87171, #fb923c, #facc15); background-clip: text; -webkit-background-clip: text; color: transparent; font-weight: bold; }
+        .smod-name { background: linear-gradient(45deg, #60a5fa, #3b82f6); background-clip: text; -webkit-background-clip: text; color: transparent; font-weight: bold; }
+        .mod-name { background: linear-gradient(45deg, #4ade80, #22c55e); background-clip: text; -webkit-background-clip: text; color: transparent; font-weight: bold; }
+        .premium-badge { background: linear-gradient(45deg, #a78bfa, #a855f7); background-clip: text; -webkit-background-clip: text; color: transparent; font-weight: bold; }
+        .verified-tick { color: #3b82f6; }
+        .modal-bg { background-color: rgba(0, 0, 0, 0.7); }
+    </style>
+</head>
+<body class="antialiased">
+    <div id="app" class="min-h-screen flex flex-col">
+        <header class="backdrop-blur-sm sticky top-0 z-50">
+            <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center space-x-6">
+                         <a href="#" class="text-2xl font-bold text-white" onclick="showView('home')">SocialBD.NeT</a>
+                         <a href="#" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition text-sm flex items-center gap-2" onclick="showView('chatroom')"><i data-lucide="message-circle"></i>Chatroom</a>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="toggleLayout()" title="Change Layout" class="p-2 rounded-full hover:bg-gray-700/50 text-gray-300"><i data-lucide="layout-grid"></i></button>
+                        <button onclick="toggleTheme()" title="Change Theme" class="p-2 rounded-full hover:bg-gray-700/50 text-gray-300"><i data-lucide="sun"></i></button>
+                        <button id="owner-panel-btn" onclick="showView('owner')" class="hidden bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-lg transition">Owner Tools</button>
+                        <button onclick="showView('profile', state.currentUser.id)" class="flex items-center space-x-2 text-gray-300 hover:text-white transition">
+                            <img id="currentUserAvatar" src="" class="w-8 h-8 rounded-full object-cover">
+                            <span id="currentUserName" class="font-semibold"></span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <div id="system-announcement-bar" class="hidden container mx-auto px-4 sm:px-6 lg:px-8 mt-4"></div>
+        <div id="pm-notification-bar" class="hidden container mx-auto px-4 sm:px-6 lg:px-8 mt-4"></div>
+        <main id="main-content" class="container mx-auto p-4 sm:p-6 lg:p-8 flex-grow"></main>
+    </div>
+    <div id="custom-modal" class="fixed inset-0 z-50 items-center justify-center hidden"><div class="modal-bg absolute inset-0" onclick="closeModal()"></div><div class="bg-gray-800 rounded-lg shadow-xl p-6 w-full max-w-lg relative border border-gray-600"><h3 id="modal-title" class="text-xl font-bold mb-4"></h3><div id="modal-content" class="mb-6 max-h-[70vh] overflow-y-auto"></div><div id="modal-footer" class="flex justify-end space-x-3"><button id="modal-cancel-btn" onclick="closeModal()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg">Cancel</button><button id="modal-confirm-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">Confirm</button></div></div></div>
+    
+    <!-- Script with cache-busting version -->
+    <script src="script.js?v=final"></script>
+</body>
+</html>
+

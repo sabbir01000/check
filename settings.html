@@ -1,0 +1,41 @@
+<div class="list-card max-w-3xl mx-auto p-6 rounded-lg">
+    <h1 class="text-2xl font-bold mb-6">সেটিংস</h1>
+    <div class="space-y-4">
+        <div>
+            <label class="block mb-1 font-medium">Full Name</label>
+            <input type="text" id="setting-fullname" class="w-full bg-gray-800 border border-gray-600 rounded p-2">
+        </div>
+        <div>
+            <label class="block mb-1 font-medium">Gender</label>
+            <select id="setting-gender" class="w-full bg-gray-800 border border-gray-600 rounded p-2">
+                <option value="Not Set">Not Set</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+        <div>
+            <label class="block mb-1 font-medium">Date of Birth</label>
+            <input type="date" id="setting-dob" class="w-full bg-gray-800 border border-gray-600 rounded p-2">
+        </div>
+        <div>
+            <label class="block mb-1 font-medium">Location</label>
+            <input type="text" id="setting-location" class="w-full bg-gray-800 border border-gray-600 rounded p-2">
+        </div>
+            <div>
+            <label class="block mb-1 font-medium">Profession</label>
+            <input type="text" id="setting-profession" class="w-full bg-gray-800 border border-gray-600 rounded p-2">
+        </div>
+        <div>
+            <label class="block mb-1 font-medium">Marital Status</label>
+            <select id="setting-marital" class="w-full bg-gray-800 border border-gray-600 rounded p-2">
+                <option>অবিবাহিত</option>
+                <option>বিবাহিত</option>
+                <option>ডিভোর্সড</option>
+            </select>
+        </div>
+        <div class="flex justify-end gap-4 pt-4">
+                <button onclick="showView('home')" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg">Cancel</button>
+                <button onclick="saveSettings()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">Save Changes</button>
+        </div>
+    </div>
+</div>

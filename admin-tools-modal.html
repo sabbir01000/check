@@ -1,0 +1,28 @@
+<div class="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm"> 
+    <button onclick="adminTools.manageReputation(userId)" class="bg-indigo-700 p-2 rounded text-left">Manage RP</button> 
+    <button onclick="adminTools.manageGold(userId)" class="bg-yellow-600 p-2 rounded text-black text-left">Manage Gold</button> 
+    <button onclick="adminTools.togglePremium(userId)" class="bg-purple-700 p-2 rounded text-left">Toggle Premium</button> 
+    <button onclick="adminTools.toggleVerified(userId)" class="bg-blue-700 p-2 rounded text-left">Toggle Verified</button> 
+    <button onclick="adminTools.editUsername(userId)" class="bg-gray-600 p-2 rounded text-left">Edit Name</button> 
+    <button onclick="adminTools.changeUsernameColor(userId)" class="bg-gray-600 p-2 rounded text-left">Edit Name Color</button> 
+    <button onclick="adminTools.toggleBan(userId, 'isMuted')" class="bg-yellow-700 p-2 rounded text-left">Mute (Shout)</button> 
+    <button onclick="adminTools.toggleBan(userId, 'isChatBanned')" class="bg-yellow-700 p-2 rounded text-left">Ban (Chat)</button> 
+    <button onclick="adminTools.toggleBan(userId, 'isQuizBanned')" class="bg-yellow-700 p-2 rounded text-left">Ban (Quiz)</button> 
+    <button onclick="adminTools.toggleBan(userId, 'isMiningBanned')" class="bg-yellow-700 p-2 rounded text-left">Ban (Mining)</button> 
+    <button onclick="adminTools.toggleBan(userId, 'isGiftBanned')" class="bg-yellow-700 p-2 rounded text-left">Ban (Gift)</button> 
+    <button onclick="adminTools.toggleBan(userId, 'isPmBanned')" class="bg-yellow-700 p-2 rounded text-left">Ban (PM)</button> 
+    <button onclick="adminTools.toggleBan(userId, 'isArchiveBanned')" class="bg-yellow-700 p-2 rounded text-left">Ban (Archive)</button> 
+    <button onclick="adminTools.viewUserPMs(userId)" class="bg-gray-600 p-2 rounded text-left">View PMs</button> 
+    <button onclick="adminTools.deleteUserPMs(userId)" class="bg-red-700 p-2 rounded text-left">Delete PMs</button> 
+    <button onclick="adminTools.viewUserGifts(userId)" class="bg-gray-600 p-2 rounded text-left">View Gifts</button> 
+    <button onclick="adminTools.clearUserGifts(userId)" class="bg-red-700 p-2 rounded text-left">Clear Gifts</button> 
+    <button onclick="adminTools.forceAvatarChange(userId)" class="bg-gray-600 p-2 rounded text-left">Force Avatar</button> 
+    <button onclick="adminTools.forceCoverChange(userId)" class="bg-gray-600 p-2 rounded text-left">Force Cover</button> 
+    <button onclick="adminTools.editProfileInfo(userId)" class="bg-gray-600 p-2 rounded text-left">Edit Profile Info</button> 
+    <button onclick="adminTools.viewUserActivityLog(userId)" class="bg-gray-600 p-2 rounded text-left">View Activity</button> 
+    <button onclick="adminTools.shadowMute(userId)" class="bg-gray-800 p-2 rounded text-left">Shadow Mute</button> 
+    <button onclick="adminTools.openSetRoleModal(userId)" class="bg-green-700 p-2 rounded text-left">Set Role</button> 
+    <button onclick="adminTools.cloneUser(userId)" class="bg-red-700 hover:bg-red-600 p-2 rounded text-left">Clone User</button> 
+    <button onclick="adminTools.toggleBan(userId, 'isUserBanned')" class="bg-red-700 hover:bg-red-600 p-2 rounded text-left">Ban User</button> 
+    <button onclick="adminTools.resetUser(userId)" class="bg-red-700 hover:bg-red-600 p-2 rounded text-left">Reset User</button>
+</div>
